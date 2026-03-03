@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mood Tracker
 
-## Getting Started
+A simple mood tracker built for **Udbhav 2026** hackathon at C.R. Rao AIMSCS.
 
-First, run the development server:
+**Stack:** Next.js 15, Tailwind, shadcn/ui, Firebase Auth + Firestore, Groq API (AI insights)
 
+---
+
+## Setup (5 minutes)
+
+### 1. Install & run
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open [http://localhost:3000](http://localhost:3000)
+
+### 2. Firebase Console
+
+1. Go to [Firebase Console](https://console.firebase.google.com) → your project
+2. **Authentication** → Sign-in method → Enable **Email/Password**
+3. **Firestore Database** → Create database (start in test mode, then deploy rules)
+4. Deploy Firestore rules: `firebase deploy --only firestore` (or copy `firestore.rules` in Console)
+
+### 3. Groq API key
+
+1. Go to [console.groq.com](https://console.groq.com) → API Keys
+2. Create a key (free tier)
+3. Add to `.env.local`:
+```
+GROQ_API_KEY=gsk_xxxxxxxxxxxx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Restart dev server
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure (simplified)
 
-## Learn More
+| File | What it does |
+|------|--------------|
+| `src/app/page.tsx` | Home: shows Login/Signup or Dashboard |
+| `src/app/layout.tsx` | Wraps app with Providers (auth) |
+| `src/app/api/insights/route.ts` | API: calls Groq for mood insights |
+| `src/lib/firebase.ts` | Firebase init (Auth, Firestore) |
+| `src/context/AuthContext.tsx` | Tracks logged-in user |
+| `src/components/auth/LoginForm.tsx` | Login form |
+| `src/components/auth/SignupForm.tsx` | Sign up form |
+| `src/components/dashboard/MoodDashboard.tsx` | Main screen: log mood, history |
+| `src/components/mood/MoodPicker.tsx` | 5 mood buttons (Great → Bad) |
+| `src/components/mood/MoodHistory.tsx` | List of past entries |
+| `src/components/mood/InsightCard.tsx` | AI insight (emoji, summary, tip) |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Sign up** or **Sign in** (Firebase Auth)
+2. **Pick a mood** (Great / Good / Okay / Low / Bad)
+3. **Add optional note** (e.g. "Had a tough meeting")
+4. **Log mood** → Saves to Firestore + fetches AI insight from Groq
+5. **See insight** (sentiment summary + emoji + wellness tip)
+6. **History** shows past entries
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## AI usage disclosure (for pitch)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This app uses **Groq API** (Llama 3.3) to generate mood insights. AI usage will be disclosed in our hackathon presentation.

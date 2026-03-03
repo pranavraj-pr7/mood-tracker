@@ -1,5 +1,7 @@
 import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
 import { getAnalytics, type Analytics } from "firebase/analytics";
+import { getAuth, type Auth } from "firebase/auth";
+import { getFirestore, type Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -15,6 +17,12 @@ const firebaseConfig = {
 const app: FirebaseApp = getApps().length
   ? (getApps()[0] as FirebaseApp)
   : initializeApp(firebaseConfig);
+
+// Firebase Auth - for sign in / sign up
+export const auth: Auth = getAuth(app);
+
+// Firestore - for storing mood entries
+export const db: Firestore = getFirestore(app);
 
 // Analytics only works in the browser
 export const getAppAnalytics = (): Analytics | null => {
