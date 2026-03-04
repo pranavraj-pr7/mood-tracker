@@ -12,6 +12,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ModeToggle } from "@/components/ModeToggle";
+import { toast } from "sonner";
 
 /**
  * Home page - Google login only. Redirects to /dashboard when logged in.
@@ -38,14 +40,17 @@ export default function Home() {
 
   if (user) {
     return (
-      <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="flex min-h-screen items-center justify-center p-4 sm:p-6">
         <Skeleton className="h-8 w-32" />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-4 sm:p-6">
+      <div className="absolute right-4 top-4 md:right-6 md:top-6">
+        <ModeToggle />
+      </div>
       <div className="text-center">
         <h1 className="text-2xl font-bold">Mood Tracker</h1>
         <p className="text-muted-foreground">
@@ -71,7 +76,9 @@ export default function Home() {
               try {
                 await signInWithGoogle();
               } catch {
-                setError("Sign in failed. Try again or check Firebase Console.");
+                const msg = "Sign in failed. Try again or check Firebase Console.";
+                setError(msg);
+                toast.error(msg);
               }
             }}
             className="w-full"

@@ -24,6 +24,7 @@ import {
 import { MoodPicker } from "@/components/mood/MoodPicker";
 import { MoodHistory } from "@/components/mood/MoodHistory";
 import { InsightCard } from "@/components/mood/InsightCard";
+import { toast } from "sonner";
 import type { MoodEntry, MoodInsight } from "@/types/mood";
 
 type MoodId = "great" | "good" | "okay" | "low" | "bad";
@@ -64,7 +65,7 @@ export function MoodDashboard() {
       },
       (err) => {
         console.error(err);
-        setError("Could not load history");
+        toast.error("Could not load history");
         setHistoryLoading(false);
       }
     );
@@ -102,14 +103,14 @@ export function MoodDashboard() {
       setNote("");
     } catch (err) {
       console.error(err);
-      setError("Failed to save. Check console.");
+      toast.error("Failed to save. Try again.");
     } finally {
       setLoading(false);
     }
   }, [user, mood, note]);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 p-4">
+    <div className="w-full space-y-6 sm:p-2">
       <Card>
         <CardHeader>
           <CardTitle>How are you feeling?</CardTitle>

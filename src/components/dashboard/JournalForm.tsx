@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 /**
  * Journal entry form - saves to Firestore 'moods' collection
@@ -59,6 +60,7 @@ export function JournalForm() {
       setText("");
     } catch (err) {
       console.error(err);
+      toast.error("Failed to save entry. Try again.");
     } finally {
       setLoading(false);
     }

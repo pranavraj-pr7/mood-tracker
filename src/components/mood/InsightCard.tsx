@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getMoodColorClasses } from "@/lib/moodColors";
 import type { MoodInsight } from "@/types/mood";
 
 /**
@@ -37,8 +38,10 @@ export function InsightCard({
 
   if (!insight) return null;
 
+  const colorClasses = getMoodColorClasses(insight.emoji);
+
   return (
-    <Card className="border-primary/20 bg-primary/5">
+    <Card className={colorClasses}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
           <span>{insight.emoji}</span>

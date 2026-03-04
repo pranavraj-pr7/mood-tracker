@@ -18,6 +18,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getMoodColorClasses } from "@/lib/moodColors";
+import { toast } from "sonner";
 
 type MoodDoc = {
   id: string;
@@ -78,6 +80,7 @@ export function PastMoodsList() {
       },
       (err) => {
         console.error(err);
+        toast.error("Could not load past entries");
         setLoading(false);
       }
     );
@@ -124,7 +127,9 @@ export function PastMoodsList() {
         <ul className="space-y-3">
           {moods.map((m) => (
             <li key={m.id}>
-              <Card className="border-muted">
+              <Card
+                className={`${getMoodColorClasses(m.moodInsight?.emoji)} border`}
+              >
                 <CardContent className="pt-4">
                   <p className="text-xs text-muted-foreground">
                     {formatDate(m.timestamp)}
