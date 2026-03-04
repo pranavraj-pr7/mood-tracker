@@ -3,6 +3,7 @@
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 import { JournalForm } from "@/components/dashboard/JournalForm";
+import { PastMoodsList } from "@/components/dashboard/PastMoodsList";
 import { MoodDashboard } from "@/components/dashboard/MoodDashboard";
 
 /**
@@ -23,6 +24,7 @@ export default function DashboardPage() {
       </header>
       <main className="mx-auto max-w-2xl space-y-6 px-4 py-6">
         <JournalForm />
+        <PastMoodsList />
         <MoodDashboard />
       </main>
     </div>
