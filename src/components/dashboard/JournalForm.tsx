@@ -28,11 +28,33 @@ export function JournalForm() {
     if (!user || !text.trim()) return;
     setLoading(true);
     try {
+      const trimmed = text.trim();
+      let moodInsight: { summary: string; emoji: string; tip: string } | null =
+        null;
+
+      const res = await fetch("/api/insight", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: trimmed }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          summary?: string;
+          emoji?: string;
+          tip?: string;
+        };
+        moodInsight = {
+          summary: data.summary ?? "",
+          emoji: data.emoji ?? "💙",
+          tip: data.tip ?? "",
+        };
+      }
+
       await addDoc(collection(db, "moods"), {
         userId: user.uid,
-        text: text.trim(),
+        text: trimmed,
         timestamp: serverTimestamp(),
-        moodInsight: null,
+        moodInsight,
       });
       setText("");
     } catch (err) {
