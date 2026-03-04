@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000)
 ### 2. Firebase Console
 
 1. Go to [Firebase Console](https://console.firebase.google.com) → your project
-2. **Authentication** → Sign-in method → Enable **Email/Password**
+2. **Authentication** → Sign-in method → Enable **Google** (and optionally Email/Password)
 3. **Firestore Database** → Create database (start in test mode, then deploy rules)
 4. Deploy Firestore rules: `firebase deploy --only firestore` (or copy `firestore.rules` in Console)
 
@@ -42,7 +42,8 @@ npm run dev
 
 | File | What it does |
 |------|--------------|
-| `src/app/page.tsx` | Home: shows Login/Signup or Dashboard |
+| `src/app/page.tsx` | Home: Google login, redirects to /dashboard |
+| `src/app/dashboard/page.tsx` | Protected dashboard (mood tracker) |
 | `src/app/layout.tsx` | Wraps app with Providers (auth) |
 | `src/app/api/insights/route.ts` | API: calls Groq for mood insights |
 | `src/lib/firebase.ts` | Firebase init (Auth, Firestore) |
